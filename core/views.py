@@ -4,9 +4,11 @@ from django.shortcuts import redirect, render, get_object_or_404
 from core.forms import BookForm
 from core.models import Book
 
+
 def home(request):
     books = Book.objects.all()
     return render(request, 'home.html', {'books': books})
+
 
 def book_create(request):
     if request.method == 'POST':
@@ -20,14 +22,15 @@ def book_create(request):
 
     return render(request, 'core/book_form.html', {'form': form})
 
+
 def book_edit(request, id):
-    book = Book.objects.get(id=id)
+    book = get_object_or_404(Book, id=id)
     if request.method == 'POST':
-        form = BookForm(request.POST)
+        form = BookForm(request.POST, instance=book)
         if form.is_valid():
             form.save()
-            messages.success(request, f'{book.title} successfully updated')
-        return redirect('home')
+            messages.success(request, 'Book updated successfully.')
+            return redirect('home')
     else:
-        form = BookForm()
+        form = BookForm(instance=book)
     return render(request, 'book_edit.html', {'form': form})
