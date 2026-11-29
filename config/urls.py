@@ -22,4 +22,5 @@ from core import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('books/add/', views.book_create, name='book_create'),
+    path('book/edit/<int:id>/', views.book_edit, name='book_edit'),
 ]

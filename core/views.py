@@ -1,7 +1,8 @@
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 
 from core.forms import BookForm
+from core.models import Book
 
 
 def book_create(request):
@@ -15,3 +16,15 @@ def book_create(request):
         form = BookForm()
 
     return render(request, 'core/book_form.html', {'form': form})
+
+def book_edit(request, id):
+    book = Book.objects.get(id=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'{book.title} successfully updated')
+        return redirect('home')
+    else:
+        form = BookForm()
+    return render(request, 'book_edit.html', {'form': form})
