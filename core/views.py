@@ -1,13 +1,16 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render, get_object_or_404
+from django.db import OperationalError
 
 from core.forms import BookForm
 from core.models import Book
 
-
 def home(request):
-    books = Book.objects.all()
-    return render(request, 'home.html', {'books': books})
+    try:
+        books = Book.objects.all()
+        return render(request, 'home.html', {'books': books})
+    except OperationalError:
+        return render(request, '500.html', status=500)
 
 
 def book_create(request):
